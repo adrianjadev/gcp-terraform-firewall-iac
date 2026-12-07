@@ -1,0 +1,43 @@
+# Terraform local working directories & provider caches
+**/.terraform/*
+
+# Terraform state files (may contain sensitive metadata or outputs)
+*.tfstate
+*.tfstate.*
+
+# Crash logs & saved plan binaries
+crash.log
+crash.*.log
+*.tfplan
+tfplan
+
+# Local variable files (keep terraform.tfvars.example tracked)
+*.tfvars
+!terraform.tfvars.example
+*.tfvars.json
+!*.tfvars.example.json
+
+# Local overrides & CLI configs
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# Credentials, secrets, and keys
+*.json
+!*.example.json
+*.pem
+*.key
+.env
+.env.*
+
+# Python & OS/editor noise
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

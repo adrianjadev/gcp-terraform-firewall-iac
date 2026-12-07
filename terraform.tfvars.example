@@ -1,0 +1,40 @@
+# Copy this file to terraform.tfvars and replace with your sandbox GCP project ID.
+# Never commit real terraform.tfvars files to a public repository.
+
+project_id = "your-sandbox-gcp-project-id"
+region     = "us-central1"
+
+# Leave empty for a generated 8-char hex suffix, or set a deterministic label like "dev01"
+name_suffix = ""
+
+# ------------------------------------------------------------------------------
+# Phase 1: Baseline Lab Configuration (Matches GCP Skills Boost Lab)
+# ------------------------------------------------------------------------------
+auto_create_subnetworks = false
+firewall_priority       = 1000
+source_tags             = ["web"]
+target_tags             = []
+enable_firewall_logging = false
+
+allow_rules = [
+  {
+    protocol = "icmp"
+  },
+  {
+    protocol = "tcp"
+    ports    = ["80", "8080", "1000-2000"]
+  }
+]
+
+# ------------------------------------------------------------------------------
+# Phase 2: Declarative Hardening Change (Uncomment to test in-place update)
+# ------------------------------------------------------------------------------
+# firewall_priority       = 900
+# target_tags             = ["app-tier"]
+# enable_firewall_logging = true
+# allow_rules = [
+#   {
+#     protocol = "tcp"
+#     ports    = ["443"]
+#   }
+# ]

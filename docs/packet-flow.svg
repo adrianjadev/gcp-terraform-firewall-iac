@@ -1,0 +1,221 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620" role="img" aria-label="GCP VPC Firewall Change Management Animated Control and Data Plane Flow">
+  <defs>
+    <style>
+      .bg { fill: #0d1117; }
+      .zone { fill: #161b22; stroke: #30363d; stroke-width: 1.5; rx: 14; }
+      .zone-vpc { fill: #121821; stroke: #2f81f7; stroke-width: 1.5; stroke-dasharray: 6 4; rx: 14; }
+      .card { fill: #1c2128; stroke: #30363d; stroke-width: 1.5; rx: 10; }
+      .card-iac { fill: #132238; stroke: #58a6ff; stroke-width: 1.8; rx: 10; }
+      .card-fw { fill: #15251e; stroke: #3fb950; stroke-width: 2; rx: 12; }
+      .card-deny { fill: #2c1619; stroke: #f85149; stroke-width: 1.6; rx: 10; }
+      .card-log { fill: #231934; stroke: #bc8cff; stroke-width: 1.6; rx: 10; }
+      .badge-base { fill: #2c220f; stroke: #f59e0b; stroke-width: 1.2; rx: 6; }
+      .badge-hard { fill: #112a1c; stroke: #3fb950; stroke-width: 1.2; rx: 6; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 20px; font-weight: 700; fill: #f0f6fc; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 12.5px; fill: #8b949e; }
+      .zone-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #79c0ff; letter-spacing: 0.6px; text-transform: uppercase; }
+      .card-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #f0f6fc; }
+      .card-sub { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; fill: #8b949e; }
+      .badge-txt-base { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10.5px; fill: #fbbf24; font-weight: 600; }
+      .badge-txt-hard { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10.5px; fill: #56d364; font-weight: 600; }
+      .edge-label { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10.5px; fill: #c9d1d9; }
+      .legend-txt { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11.5px; fill: #c9d1d9; }
+
+      .flow-ctrl { fill: none; stroke: #58a6ff; stroke-width: 2.2; stroke-dasharray: 8 6; animation: dashMove 1.4s linear infinite; }
+      .flow-base { fill: none; stroke: #f59e0b; stroke-width: 2.2; stroke-dasharray: 8 6; animation: dashMove 1.6s linear infinite; }
+      .flow-hard { fill: none; stroke: #3fb950; stroke-width: 2.4; stroke-dasharray: 8 6; animation: dashMove 1.2s linear infinite; }
+      .flow-deny { fill: none; stroke: #f85149; stroke-width: 2.0; stroke-dasharray: 6 6; animation: dashMove 1.8s linear infinite; }
+      .flow-log  { fill: none; stroke: #bc8cff; stroke-width: 2.0; stroke-dasharray: 6 6; animation: dashMove 1.5s linear infinite; }
+
+      @keyframes dashMove {
+        from { stroke-dashoffset: 28; }
+        to   { stroke-dashoffset: 0; }
+      }
+    </style>
+
+    <filter id="glowBlue" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glowAmber" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glowGreen" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glowRed" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glowPurple" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#58a6ff"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3fb950"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f85149"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#bc8cff"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect class="bg" x="0" y="0" width="1120" height="620" rx="12"/>
+
+  <!-- Header -->
+  <text class="title" x="30" y="38">GCP VPC Firewall Change Management — Animated Control &amp; Data Plane</text>
+  <text class="subtitle" x="30" y="60">Declarative Terraform IaC (test-network &amp; test-firewall) • Baseline Lab Policy vs. Hardened In-Place Update</text>
+
+  <!-- Zone 1: IaC Control Plane -->
+  <rect class="zone" x="28" y="80" width="236" height="446"/>
+  <text class="zone-label" x="44" y="106">IaC Control Plane</text>
+
+  <rect class="card-iac" x="46" y="124" width="200" height="84"/>
+  <text class="card-title" x="62" y="150">Terraform CLI</text>
+  <text class="card-sub" x="62" y="170">init • plan • apply</text>
+  <text class="card-sub" x="62" y="188">Zero-downtime PATCH</text>
+
+  <rect class="card" x="46" y="248" width="200" height="84"/>
+  <text class="card-title" x="62" y="274">Terraform State</text>
+  <text class="card-sub" x="62" y="294">Desired vs Live Diff</text>
+  <text class="card-sub" x="62" y="312">Drift Detection Gate</text>
+
+  <rect class="card-iac" x="46" y="390" width="200" height="88"/>
+  <text class="card-title" x="62" y="416">Compute Engine API</text>
+  <text class="card-sub" x="62" y="436">compute.googleapis.com</text>
+  <text class="card-sub" x="62" y="454">google_project_service</text>
+
+  <!-- Zone 2: Google Cloud VPC -->
+  <rect class="zone-vpc" x="292" y="80" width="800" height="446"/>
+  <text class="zone-label" x="310" y="106">Google Cloud VPC: test-network-&lt;suffix&gt;</text>
+
+  <!-- Source VMs -->
+  <rect class="card" x="314" y="138" width="174" height="98"/>
+  <text class="card-title" x="330" y="166">Source Workloads</text>
+  <text class="card-sub" x="330" y="186">Tag: ["web"]</text>
+  <text class="card-sub" x="330" y="204">Intra-VPC / Peered</text>
+  <text class="card-sub" x="330" y="222">ICMP • HTTP • HTTPS</text>
+
+  <!-- Untagged / External Source -->
+  <rect class="card-deny" x="314" y="294" width="174" height="98"/>
+  <text class="card-title" x="330" y="322">Untagged / External</text>
+  <text class="card-sub" x="330" y="342">Missing "web" tag</text>
+  <text class="card-sub" x="330" y="360">or Blocked Port</text>
+  <text class="card-sub" x="330" y="378">e.g. TCP 22 / 1000-2000</text>
+
+  <!-- Firewall Policy Engine (Center) -->
+  <rect class="card-fw" x="546" y="142" width="260" height="222">
+    <animate attributeName="stroke-opacity" values="1;0.45;1" dur="2.6s" repeatCount="indefinite"/>
+  </rect>
+  <text class="card-title" x="564" y="170">VPC Firewall Engine</text>
+  <text class="card-sub" x="564" y="190">test-firewall-&lt;suffix&gt; • INGRESS</text>
+  <text class="card-sub" x="564" y="208">Stateful Evaluation • Priority 1000</text>
+
+  <rect class="badge-base" x="562" y="224" width="228" height="54"/>
+  <text class="badge-txt-base" x="572" y="244">Phase 1 (Baseline Lab):</text>
+  <text class="badge-txt-base" x="572" y="264">ICMP + TCP 80,8080,1000-2000</text>
+
+  <rect class="badge-hard" x="562" y="290" width="228" height="56"/>
+  <text class="badge-txt-hard" x="572" y="310">Phase 2 (Hardened Change):</text>
+  <text class="badge-txt-hard" x="572" y="330">TCP 443 • target:[app-tier]</text>
+
+  <!-- Target Workloads (Allowed) -->
+  <rect class="card" x="874" y="128" width="196" height="102"/>
+  <text class="card-title" x="890" y="156">Target Workloads</text>
+  <text class="card-sub" x="890" y="176">Tag: ["app-tier"]</text>
+  <text class="card-sub" x="890" y="196">Stateful Return Allowed</text>
+  <text class="card-sub" x="890" y="214">Zero-Trust Scoped</text>
+
+  <!-- Implicit Deny (Dropped) -->
+  <rect class="card-deny" x="874" y="262" width="196" height="94"/>
+  <text class="card-title" x="890" y="290">Implicit Deny Drop</text>
+  <text class="card-sub" x="890" y="310">Priority 65535 (Ingress)</text>
+  <text class="card-sub" x="890" y="328">Dropped at vSwitch</text>
+  <text class="card-sub" x="890" y="344">Never Reaches VM NIC</text>
+
+  <!-- Cloud Logging -->
+  <rect class="card-log" x="546" y="416" width="524" height="86"/>
+  <text class="card-title" x="566" y="444">Cloud Logging — Firewall Rules Logging</text>
+  <text class="card-sub" x="566" y="464">compute.googleapis.com/firewall • metadata: INCLUDE_ALL_METADATA</text>
+  <text class="card-sub" x="566" y="484">Audits rule_details, source/dest tuples &amp; ALLOWED / DENIED dispositions</text>
+
+  <!-- Animated Paths -->
+  <path id="pCtrlState" class="flow-ctrl" d="M 146 208 L 146 248" marker-end="url(#arrowBlue)"/>
+  <path id="pCtrlApi" class="flow-ctrl" d="M 146 332 L 146 390" marker-end="url(#arrowBlue)"/>
+  <path id="pApiFw" class="flow-ctrl" d="M 246 434 L 516 434 L 516 254 L 544 254" marker-end="url(#arrowBlue)"/>
+  <text class="edge-label" x="266" y="424">PATCH Firewall Rule Diff</text>
+
+  <path id="pBaseFlow" class="flow-base" d="M 488 170 L 544 170" marker-end="url(#arrowAmber)"/>
+  <path id="pBaseOut" class="flow-base" d="M 806 164 L 872 164" marker-end="url(#arrowAmber)"/>
+  <text class="edge-label" x="812" y="152">P1: 80/8080</text>
+
+  <path id="pHardIn" class="flow-hard" d="M 488 206 L 544 206" marker-end="url(#arrowGreen)"/>
+  <path id="pHardOut" class="flow-hard" d="M 806 200 L 872 200" marker-end="url(#arrowGreen)"/>
+  <text class="edge-label" x="814" y="190">P2: TCP/443</text>
+
+  <path id="pDenyIn" class="flow-deny" d="M 488 342 L 516 342 L 516 320 L 544 320" marker-end="url(#arrowRed)"/>
+  <path id="pDenyOut" class="flow-deny" d="M 806 310 L 872 310" marker-end="url(#arrowRed)"/>
+  <text class="edge-label" x="818" y="298">DROPPED</text>
+
+  <path id="pLogFlow" class="flow-log" d="M 676 364 L 676 414" marker-end="url(#arrowPurple)"/>
+  <text class="edge-label" x="688" y="395">rule_details + disposition</text>
+
+  <!-- Moving Glowing Packets (SVG SMIL animateMotion) -->
+  <circle r="5.5" fill="#58a6ff" filter="url(#glowBlue)">
+    <animateMotion dur="3.4s" repeatCount="indefinite" path="M 146 208 L 146 434 L 516 434 L 516 254 L 544 254"/>
+  </circle>
+
+  <circle r="5" fill="#f59e0b" filter="url(#glowAmber)">
+    <animateMotion dur="2.6s" repeatCount="indefinite" path="M 488 170 L 544 170"/>
+  </circle>
+  <circle r="5" fill="#f59e0b" filter="url(#glowAmber)">
+    <animateMotion dur="2.6s" begin="0.8s" repeatCount="indefinite" path="M 806 164 L 872 164"/>
+  </circle>
+
+  <circle r="5.5" fill="#3fb950" filter="url(#glowGreen)">
+    <animateMotion dur="2.0s" repeatCount="indefinite" path="M 488 206 L 544 206"/>
+  </circle>
+  <circle r="5.5" fill="#3fb950" filter="url(#glowGreen)">
+    <animateMotion dur="2.0s" begin="0.5s" repeatCount="indefinite" path="M 806 200 L 872 200"/>
+  </circle>
+
+  <circle r="5" fill="#f85149" filter="url(#glowRed)">
+    <animateMotion dur="2.8s" repeatCount="indefinite" path="M 488 342 L 516 342 L 516 320 L 544 320"/>
+  </circle>
+  <circle r="5" fill="#f85149" filter="url(#glowRed)">
+    <animateMotion dur="2.8s" begin="0.9s" repeatCount="indefinite" path="M 806 310 L 872 310"/>
+  </circle>
+
+  <circle r="5" fill="#bc8cff" filter="url(#glowPurple)">
+    <animateMotion dur="1.8s" repeatCount="indefinite" path="M 676 364 L 676 414"/>
+  </circle>
+
+  <!-- Legend Bar -->
+  <rect class="zone" x="28" y="544" width="1064" height="54"/>
+  <circle cx="56" cy="571" r="6" fill="#58a6ff"/>
+  <text class="legend-txt" x="70" y="575">Terraform Control Plane (API)</text>
+
+  <circle cx="272" cy="571" r="6" fill="#f59e0b"/>
+  <text class="legend-txt" x="286" y="575">Phase 1 Baseline (ICMP, 80/8080/1000-2000)</text>
+
+  <circle cx="576" cy="571" r="6" fill="#3fb950"/>
+  <text class="legend-txt" x="590" y="575">Phase 2 Hardened (TCP/443)</text>
+
+  <circle cx="776" cy="571" r="6" fill="#f85149"/>
+  <text class="legend-txt" x="790" y="575">Implicit Deny Drop</text>
+
+  <circle cx="932" cy="571" r="6" fill="#bc8cff"/>
+  <text class="legend-txt" x="946" y="575">Firewall Audit Logs</text>
+</svg>
