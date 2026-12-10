@@ -70,46 +70,6 @@ flowchart LR
     class Logs logs
 ```
 
----
-
-## Declarative Change Management Lifecycle
-
-```mermaid
-sequenceDiagram
-    autonumber
-    actor SecEng as Security Engineer
-    participant TF as Terraform CLI
-    participant API as GCP Compute API
-    participant FW as VPC Firewall Engine
-    participant Logs as Cloud Logging
-
-    Note over SecEng,Logs: Phase 1 — Baseline Provisioning (Lab Tasks 1-3)
-    SecEng->>TF: terraform init && terraform plan
-    TF-->>SecEng: Plan: + google_compute_network, + google_compute_firewall
-    SecEng->>TF: terraform apply
-    TF->>API: Enable compute.googleapis.com & create test-network
-    TF->>API: Create test-firewall (ICMP, TCP 80/8080/1000-2000, source_tags=["web"])
-    API->>FW: Activate ingress rule at priority 1000
-    SecEng->>API: Verify via gcloud compute networks & firewall-rules describe
-
-    Note over SecEng,Logs: Phase 2 — Declarative Firewall Change (Hardening Update)
-    SecEng->>TF: Update allow_rules (TCP 443 only), add target_tags & enable logging
-    SecEng->>TF: terraform plan
-    TF-->>SecEng: Plan: 0 to add, 1 to change (~ in-place firewall update), 0 to destroy
-    SecEng->>TF: terraform apply
-    TF->>API: PATCH google_compute_firewall (zero-downtime rule update)
-    API->>FW: Enforce narrow TCP/443 policy & stream hits
-    FW->>Logs: Emit Firewall Rules Logs (rule_details + disposition)
-
-    Note over SecEng,Logs: Phase 3 — Drift Check & Ephemeral Teardown
-    SecEng->>TF: terraform plan (Verify zero infrastructure drift)
-    TF-->>SecEng: No changes. Infrastructure matches configuration.
-    SecEng->>TF: terraform destroy
-    TF->>API: Delete firewall rule & custom VPC network cleanly
-```
-
----
-
 ## Repository Structure
 
 ```text
